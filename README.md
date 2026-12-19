@@ -4,10 +4,10 @@ Website link: [puntomed.com](https://www.puntomed.com/)
 
 ## Instructions
 
-Install the npm dependencies:
+Install the locked dependencies with Node.js and npm:
 
 ```bash
-npm install
+npm ci
 ```
 
 Run the development server:
@@ -17,6 +17,8 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in the browser. The site will auto-update as files are edited.
+
+See [AGENTS.md](AGENTS.md) for the recommended Node.js version, project structure, and validation commands.
 
 ## Contact 
 * Email: adam[at]jaamour[dot]com
