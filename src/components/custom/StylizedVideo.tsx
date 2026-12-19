@@ -60,7 +60,14 @@ export function StylizedVideo({
         isolation: 'isolate' // Create new stacking context
       }}
     >
-      {/* Mobile fallback - direct video with CSS clip-path */}
+      {/* Scale the mobile clip to the video instead of using fixed path pixels. */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <defs>
+          <clipPath id={`${id}-mobile`} clipPathUnits="objectBoundingBox">
+            <path d={path} transform={`scale(${1 / width} ${1 / height})`} />
+          </clipPath>
+        </defs>
+      </svg>
       <video
         className={clsx(
           'absolute inset-0 h-full w-full bg-neutral-100 object-cover',
@@ -71,8 +78,8 @@ export function StylizedVideo({
           height: '100%',
           objectFit: 'cover',
           objectPosition: 'center',
-          clipPath: `path('${path}')`,
-          WebkitClipPath: `path('${path}')`,
+          clipPath: `url(#${id}-mobile)`,
+          WebkitClipPath: `url(#${id}-mobile)`,
           willChange: 'transform',
           transform: 'translateZ(0)', // Force hardware acceleration
           backfaceVisibility: 'hidden'

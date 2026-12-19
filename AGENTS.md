@@ -9,13 +9,14 @@
 
 ## Where to edit
 
-- This is a Next.js 14 App Router site using React 18, TypeScript, Tailwind CSS 3, and MDX. Edit page content and route metadata under `src/app/`. The navigation labels “Our Services” and “Our Projects” point to `/process` and `/work` respectively.
+- This is a Next.js 16 App Router site using React 19, TypeScript, Tailwind CSS 3, and MDX. The dev and build scripts use Turbopack; reference MDX plugins by path or package name in `next.config.mjs` so the loader can import them. Edit page content and route metadata under `src/app/`. The navigation labels “Our Services” and “Our Projects” point to `/process` and `/work` respectively.
 - `src/app/layout.tsx` sets global metadata, loads Tailwind, and mounts Google Analytics via `@next/third-parties/google`; `src/components/custom/GoogleTagManager.tsx` is unused. Edit the shared header/navigation in `src/components/RootLayout.tsx` and footer links in `src/components/Footer.tsx`.
-- Projects live in `src/app/work/<slug>/page.mdx`. Follow an existing entry: export `caseStudy` with a `YYYY-MM` date. `next.config.mjs` injects `src/app/work/wrapper.tsx`; don't add a separate default export. `src/lib/mdx.ts` discovers entries and sorts them newest first for `/work`, the home cards, and related projects.
+- Projects live in `src/app/work/<slug>/page.mdx`. Follow an existing entry: export `caseStudy` with a `YYYY-MM` date. The MDX plugin `src/lib/mdx/work-layout.mjs` injects `src/app/work/wrapper.tsx`; don't add a separate default export. `src/lib/mdx.ts` discovers entries and sorts them newest first for `/work`, the home cards, and related projects.
 - Reuse shared UI in `src/components/` and site-specific variants in `src/components/custom/`. Use `src/styles/` and `tailwind.config.ts` for shared styles. Imported images live in `src/images/` or beside their MDX; files addressed by URL, such as `/video_products.mp4`, live in `public/`.
 
 ## Conventions and generated files
 
 - Use the `@/` alias for `src/` imports and keep pages server components unless they need client-side behavior. Follow nearby code and `prettier.config.js` (single quotes, no semicolons, Tailwind class sorting); format only what you change.
-- This repo uses `next lint` and `.eslintrc.json` (`next/core-web-vitals`). The existing `@next/next/next-script-for-ga` warning comes from the unused `GoogleTagManager.tsx`.
+- This repo uses the ESLint CLI and `eslint.config.mjs` (`eslint-config-next/core-web-vitals`). Keep ESLint on major 9 while the plugins bundled by `eslint-config-next` require it. The existing `@next/next/next-script-for-ga` warning comes from the unused `GoogleTagManager.tsx`.
+- Next.js supplies Sharp for image optimization. The npm install-script policy denies `fsevents`: its macOS package ships a prebuilt binary and does not need to run an install script.
 - Don't edit or commit generated `.next/`, `next-env.d.ts`, or `*.tsbuildinfo`; `node_modules/`, `out/`, and `build/` are also ignored. Keep `package-lock.json` tracked and update it with dependency changes.

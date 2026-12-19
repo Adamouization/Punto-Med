@@ -1,79 +1,43 @@
-import rehypeShiki from '@leafac/rehype-shiki'
 import nextMDX from '@next/mdx'
-import { Parser } from 'acorn'
-import jsx from 'acorn-jsx'
-import escapeStringRegexp from 'escape-string-regexp'
-import * as path from 'path'
-import { recmaImportImages } from 'recma-import-images'
-import remarkGfm from 'remark-gfm'
-import { remarkRehypeWrap } from 'remark-rehype-wrap'
-import remarkUnwrapImages from 'remark-unwrap-images'
-import shiki from 'shiki'
-import { unifiedConditional } from 'unified-conditional'
+import { fileURLToPath } from 'node:url'
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // The repository maintains its own AGENTS.md.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'mdx'],
+  images: {
+    qualities: [75, 90],
+  },
 }
 
-function remarkMDXLayout(source, metaName) {
-  let parser = Parser.extend(jsx())
-  let parseOptions = { ecmaVersion: 'latest', sourceType: 'module' }
+// Keep plugin functions in the MDX loader rather than passing them to Turbopack.
+const mdxPlugin = (name) =>
+  fileURLToPath(new URL(`./src/lib/mdx/${name}.mjs`, import.meta.url))
 
-  return (tree) => {
-    let imp = `import _Layout from '${source}'`
-    let exp = `export default function Layout(props) {
-      return <_Layout {...props} ${metaName}={${metaName}} />
-    }`
-
-    tree.children.push(
-      {
-        type: 'mdxjsEsm',
-        value: imp,
-        data: { estree: parser.parse(imp, parseOptions) },
-      },
-      {
-        type: 'mdxjsEsm',
-        value: exp,
-        data: { estree: parser.parse(exp, parseOptions) },
-      },
-    )
-  }
-}
-
-export default async function config() {
-  let highlighter = await shiki.getHighlighter({
-    theme: 'css-variables',
-  })
-
-  let withMDX = nextMDX({
-    extension: /\.mdx$/,
-    options: {
-      recmaPlugins: [recmaImportImages],
-      rehypePlugins: [
-        [rehypeShiki, { highlighter }],
-        [
-          remarkRehypeWrap,
-          {
-            node: { type: 'mdxJsxFlowElement', name: 'Typography' },
-            start: ':root > :not(mdxJsxFlowElement)',
-            end: ':root > mdxJsxFlowElement',
-          },
-        ],
+const withMDX = nextMDX({
+  extension: /\.mdx$/,
+  options: {
+    recmaPlugins: [mdxPlugin('import-images')],
+    rehypePlugins: [
+      [
+        mdxPlugin('wrap-typography'),
+        {
+          node: { type: 'mdxJsxFlowElement', name: 'Typography' },
+          start: ':root > :not(mdxJsxFlowElement)',
+          end: ':root > mdxJsxFlowElement',
+        },
       ],
-      remarkPlugins: [
-        remarkGfm,
-        remarkUnwrapImages,
-        [
-          unifiedConditional,
-          [
-            new RegExp(`^${escapeStringRegexp(path.resolve('src/app/work'))}`),
-            [[remarkMDXLayout, '@/app/work/wrapper', 'caseStudy']],
-          ],
-        ],
-      ],
-    },
-  })
+    ],
+    remarkPlugins: [
+      'remark-gfm',
+      'remark-unwrap-images',
+      mdxPlugin('work-layout'),
+    ],
+  },
+})
 
-  return withMDX(nextConfig)
-}
+export default withMDX(nextConfig)

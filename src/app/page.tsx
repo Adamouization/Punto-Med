@@ -127,7 +127,7 @@ function Services() {
       <Container className="mt-16">
         <div className="lg:flex lg:items-center lg:justify-end">
           <div className="flex justify-center lg:w-1/2 lg:justify-end lg:pr-12">
-            <FadeIn className="w-[33.75rem] flex-none lg:w-[45rem]">
+            <FadeIn className="w-full max-w-[33.75rem] flex-none lg:w-[calc(50vw-5rem)] lg:max-w-[45rem]">
               {/* <StylizedImage
                 src={imageHomeAppliances}
                 shape={0}
@@ -144,7 +144,7 @@ function Services() {
               />
             </FadeIn>
           </div>
-          <List className="mt-16 lg:mt-0 lg:w-1/2 lg:min-w-[33rem] lg:pl-4">
+          <List className="mt-16 lg:mt-0 lg:w-1/2 lg:pl-4">
             <ListItem title="Supply of Components and Raw Materials">
               We specialize in providing premium components and raw materials for the production of gas cookers, refrigerators, bottle coolers, freezers, washing machines.
             </ListItem>
