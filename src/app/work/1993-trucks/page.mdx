@@ -1,4 +1,5 @@
 import logo from '@/images/projects/truck.svg'
+import { pageMetadata } from '@/lib/seo'
 import imageHero from './hero.jpeg'
 
 export const caseStudy = {
@@ -15,10 +16,11 @@ export const caseStudy = {
   service: 'Specialized Solutions',
 }
 
-export const metadata = {
-  title: `${caseStudy.client} Case Study`,
-  description: caseStudy.description,
-}
+export const metadata = pageMetadata(
+  '/work/1993-trucks',
+  'Bing Xiong Refrigerated Truck Factory',
+  'Explore the 1993 Bing Xiong joint venture in Henan, China, which manufactured insulated containers for refrigerated transport.',
+)
 
 ## Overview
 

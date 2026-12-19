@@ -1,4 +1,5 @@
 import logo from '@/images/projects/building-office.svg'
+import { pageMetadata } from '@/lib/seo'
 
 export const caseStudy = {
   client: 'Gazeco & Deltex',
@@ -13,10 +14,11 @@ export const caseStudy = {
   service: 'Foundations',
 }
 
-export const metadata = {
-  title: `${caseStudy.client} Case Study`,
-  description: caseStudy.description,
-}
+export const metadata = pageMetadata(
+  '/work/1968-italy',
+  'Gazeco & Deltex Appliance Factories',
+  'Explore the 1968 founding of Gazeco’s gas cooker factory in Padova and Deltex’s refrigerator and air conditioner facility in Corsico, Milan.',
+)
 
 ## Overview
 
@@ -35,4 +37,3 @@ These ventures set the stage for a tradition of excellence and innovation that c
   <TagListItem>#AirConditioners</TagListItem>
   <TagListItem>#InnovationBegins</TagListItem>
 </TagList>
-

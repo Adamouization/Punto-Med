@@ -1,45 +1,18 @@
 import { type Metadata } from 'next'
 
 import { RootLayout } from '@/components/RootLayout'
+import { siteName, siteUrl } from '@/lib/seo'
 import { GoogleAnalytics } from '@next/third-parties/google'
 
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
-  title: {
-    template: 'Punto Med - %s',
-    default: 'Punto Med S.A.M.',
-  },
-  description: 'Punto Med: Innovating home appliances since 1984. Explore our legacy of quality, global partnerships, and cutting-edge solutions for manufacturers worldwide.',
-  keywords: ['Punto Med', 'home appliances', 'manufacturing', 'gas cookers', 'refrigerators', 'washing machines', 'assembly lines', 'global partnerships', 'premium components'],
-  authors: [{ name: 'Punto Med S.A.M.' }],
-  creator: 'Punto Med S.A.M.',
-  metadataBase: new URL('https://puntomed.com/'),
-  openGraph: {
-    type: 'website',
-    locale: 'en',
-    title: 'Punto Med S.A.M. – Innovators in Home Appliances',
-    description: 'Punto Med: Innovating home appliances since 1984. Explore our legacy of quality, global partnerships, and cutting-edge solutions for manufacturers worldwide.',
-    siteName: 'Punto Med S.A.M.',
-    images: [{
-      url: '/opengraph.png',
-      width: 1200,
-      height: 630,
-      alt: 'Punto Med S.A.M. image showing a Refrigerator, a washing machine, a gas cooker and a fridge.',
-    }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Punto Med S.A.M. – Innovators in Home Appliances',
-    description: 'Punto Med: Innovating home appliances since 1984. Explore our legacy of quality, global partnerships, and cutting-edge solutions for manufacturers worldwide.',
-    images: ['/opengraph.png'],
-  },
+  title: siteName,
+  authors: [{ name: siteName }],
+  creator: siteName,
+  metadataBase: siteUrl,
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
@@ -65,7 +38,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'Punto Med S.A.M.',
+    title: siteName,
     statusBarStyle: 'black-translucent',
   },
 }

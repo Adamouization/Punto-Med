@@ -1,4 +1,5 @@
 import logo from '@/images/projects/wrench.svg'
+import { pageMetadata } from '@/lib/seo'
 import imageHero from './hero.jpeg'
 
 export const caseStudy = {
@@ -15,10 +16,11 @@ export const caseStudy = {
   service: 'Global Expansion',
 }
 
-export const metadata = {
-  title: `${caseStudy.client} Case Study`,
-  description: caseStudy.description,
-}
+export const metadata = pageMetadata(
+  '/work/1985-dominican-republic',
+  'Metal Gas: Dominican Republic Factory',
+  'Read how Metal Gas established a Dominican Republic factory in 1985 for air conditioners, bottle coolers, freezers and refrigerators.',
+)
 
 ## Overview
 

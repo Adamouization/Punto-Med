@@ -1,4 +1,5 @@
 import logo from '@/images/projects/computer.svg'
+import { pageMetadata } from '@/lib/seo'
 import imageHero from './hero.jpeg'
 
 export const caseStudy = {
@@ -15,10 +16,11 @@ export const caseStudy = {
   service: 'Innovation',
 }
 
-export const metadata = {
-  title: `${caseStudy.client} Case Study`,
-  description: caseStudy.description,
-}
+export const metadata = pageMetadata(
+  '/work/1989-hh',
+  'Henan Huari Washing Machine Venture',
+  'See how Punto Med’s 1989 joint venture with Henan Huari established automatic washing machine production in Henan, China.',
+)
 
 ## Overview
 

@@ -1,4 +1,3 @@
-import { type Metadata } from 'next'
 import Link from 'next/link'
 
 import { Border } from '@/components/Border'
@@ -7,6 +6,7 @@ import { FadeIn } from '@/components/FadeIn'
 import { Offices } from '@/components/Offices'
 import { PageIntro } from '@/components/PageIntro'
 import { ContactForm } from '@/components/custom/ContactForm';
+import { pageMetadata } from '@/lib/seo'
 
 function ContactDetails() {
   return (
@@ -59,10 +59,11 @@ function ContactDetails() {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Connect with Punto Med for reliable home appliance solutions, trusted expertise, and personalized support for manufacturers worldwide.',
-}
+export const metadata = pageMetadata(
+  '/contact',
+  'Contact Our Monaco & China Offices',
+  'Find contact details for Punto Med’s offices in Monaco and Guangzhou, China, or send an inquiry about home appliance products, services or partnerships.',
+)
 
 export default function Contact() {
   return (

@@ -1,5 +1,3 @@
-import { type Metadata } from 'next'
-
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { GridList, GridListItem } from '@/components/GridList'
@@ -7,6 +5,7 @@ import { PageIntro } from '@/components/PageIntro'
 import { SectionIntro } from '@/components/SectionIntro'
 import { StatList, StatListItem } from '@/components/StatList'
 import imageIntro from '@/images/about/china.png'
+import { pageMetadata } from '@/lib/seo'
 
 function Culture() {
   return (
@@ -40,11 +39,11 @@ function Culture() {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'Learn about Punto Med: decades of expertise, global partnerships, and innovation in the home appliances industry, delivering quality since 1984.',
-}
+export const metadata = pageMetadata(
+  '/about',
+  'About Our Home Appliance Business',
+  'Learn about Punto Med’s history in the home appliance industry, its international partnerships and its work with manufacturers and distributors.',
+)
 
 export default async function About() {
 

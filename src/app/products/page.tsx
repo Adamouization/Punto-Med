@@ -1,5 +1,3 @@
-import { type Metadata } from 'next'
-
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
@@ -14,6 +12,7 @@ import imageGasCooker from '@/images/products/gas_cooker_flame.jpg'
 import imageFridge from '@/images/products/fridge_extended.png'
 import imageWashingMachine from '@/images/products/washing_machine.jpg'
 import imageChestCooler from '@/images/products/chest_freezer.png'
+import { pageMetadata } from '@/lib/seo'
 
 function Section({
   title,
@@ -204,11 +203,11 @@ function WhyChooseOurProducts() {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Products',
-  description:
-    'Premium home appliance solutions by Punto Med: gas cookers, refrigerators, washing machines, and more, designed for quality and efficiency.',
-}
+export const metadata = pageMetadata(
+  '/products',
+  'Home Appliances for Distributors',
+  'Explore Punto Med’s lineup of gas cookers, table cookers, refrigerators, bottle coolers, chest freezers and washing machines.',
+)
 
 export default function Products() {
   return (

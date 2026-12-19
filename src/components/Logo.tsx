@@ -83,9 +83,9 @@ export function LogoPngAndText({ textSize = 2, className }: { textSize?: number;
         className="h-11" // height
         width={45}
       />
-      <h1 className={`ml-3 font-display font-medium tracking-tight transition-colors duration-300 [text-wrap:balance] sm:text-${textSize}xl`}>
+      <span className={`ml-3 font-display font-medium tracking-tight transition-colors duration-300 [text-wrap:balance] sm:text-${textSize}xl`}>
         Punto Med S.A.M.
-      </h1>
+      </span>
     </div>
   )
 }

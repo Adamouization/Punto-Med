@@ -1,5 +1,3 @@
-import { type Metadata } from 'next'
-
 import { ContactSection } from '@/components/ContactSection'
 import { Container } from '@/components/Container'
 import { FadeIn } from '@/components/FadeIn'
@@ -13,6 +11,7 @@ import { StyledList } from '@/components/custom/StyledList';
 import imageAssembly from '@/images/services/assembly_line.jpg'
 import imageHomeAppliances from '@/images/services/all_appliances_padded.png'
 import imageRawMaterials from '@/images/services/raw_materials/washing2.jpg'
+import { pageMetadata } from '@/lib/seo'
 
 
 function Section({
@@ -192,11 +191,11 @@ function Values() {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Services',
-  description:
-    'Discover Punto Med’s tailored solutions: premium components, assembly lines, and global expertise for home appliance manufacturing excellence.',
-}
+export const metadata = pageMetadata(
+  '/process',
+  'Home Appliance Manufacturing Services',
+  'Explore Punto Med’s supply of components and raw materials, finished and semi-finished products, and assembly lines for home appliance manufacturing.',
+)
 
 export default function Process() {
   return (

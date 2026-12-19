@@ -1,4 +1,5 @@
 import logo from '@/images/projects/fire.svg'
+import { pageMetadata } from '@/lib/seo'
 import imageHero from './hero.jpeg'
 
 export const caseStudy = {
@@ -15,10 +16,11 @@ export const caseStudy = {
   service: 'Manufacturing Excellence',
 }
 
-export const metadata = {
-  title: `${caseStudy.client} Case Study`,
-  description: caseStudy.description,
-}
+export const metadata = pageMetadata(
+  '/work/1991-italy-china',
+  'Italian Gas Cooker Production in China',
+  'Explore the 1991 joint venture that established production of Italian gas cookers and hot plates in Tangshan, China.',
+)
 
 ## Overview
 

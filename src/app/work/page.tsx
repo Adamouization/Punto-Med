@@ -1,4 +1,3 @@
-import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -12,6 +11,7 @@ import { PageIntro } from '@/components/PageIntro'
 import { Testimonial } from '@/components/Testimonial'
 import { formatDate } from '@/lib/formatDate'
 import { type CaseStudy, type MDXEntry, loadCaseStudies } from '@/lib/mdx'
+import { pageMetadata } from '@/lib/seo'
 
 function CaseStudies({
   caseStudies,
@@ -125,11 +125,11 @@ function CaseStudies({
 //   )
 // }
 
-export const metadata: Metadata = {
-  title: 'Projects',
-  description:
-    'Explore Punto Med’s milestones: decades of innovation and strategic partnerships shaping the global home appliances industry.',
-}
+export const metadata = pageMetadata(
+  '/work',
+  'Manufacturing Projects & Case Studies',
+  'Explore Punto Med’s past manufacturing projects, from factories in Italy and the Dominican Republic to joint ventures in China.',
+)
 
 export default async function Work() {
   let caseStudies = await loadCaseStudies()

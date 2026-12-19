@@ -1,4 +1,3 @@
-import { type Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -10,6 +9,7 @@ import { SectionIntro } from '@/components/SectionIntro'
 import { StylizedVideo } from '@/components/custom/StylizedVideo'
 import { TestimonialSimple } from '@/components/custom/TestimonialSimple'
 import { type CaseStudy, type MDXEntry, loadCaseStudies } from '@/lib/mdx'
+import { pageMetadata, siteName, siteUrl } from '@/lib/seo'
 
 // const clients = [
 //   ['Test', logo1968],
@@ -161,10 +161,34 @@ function Services() {
   )
 }
 
-export const metadata: Metadata = {
-  title: 'Punto Med S.A.M. – Innovators in Home Appliances',
-  description:
-    'Punto Med: Innovating home appliances since 1984. Explore our legacy of quality, global partnerships, and cutting-edge solutions for manufacturers worldwide.',
+export const metadata = pageMetadata(
+  '/',
+  'Home Appliance Supplier for Businesses',
+  'Punto Med supplies finished and semi-finished home appliances, components and assembly solutions to manufacturers and distributors.',
+)
+
+const organizationId = new URL('/#organization', siteUrl).href
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizationId,
+      name: siteName,
+      alternateName: 'Punto Med',
+      url: siteUrl.href,
+      logo: new URL('/apple-icon-180x180.png', siteUrl).href,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', siteUrl).href,
+      name: 'Punto Med',
+      alternateName: siteName,
+      url: siteUrl.href,
+      inLanguage: 'en',
+      publisher: { '@id': organizationId },
+    },
+  ],
 }
 
 export default async function Home() {
@@ -172,6 +196,12 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(homeStructuredData).replace(/</g, '\\u003c'),
+        }}
+      />
       <Container className="mt-24 sm:mt-32 md:mt-56">
         <FadeIn className="max-w-3xl">
           <h1 className="font-display text-5xl font-medium tracking-tight text-neutral-950 [text-wrap:balance] sm:text-7xl">
